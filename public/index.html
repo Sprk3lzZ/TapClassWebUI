@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Management - Teacher Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Login Page -->
+  <div id="loginPage" class="page hidden">
+    <div class="login-container">
+      <div class="login-card">
+        <h1>Teacher Login</h1>
+        <p class="subtitle">Access the attendance management dashboard</p>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required autocomplete="current-password">
+          </div>
+          <div id="loginError" class="error-message"></div>
+          <button type="submit" class="btn btn-primary" id="loginBtn">
+            <span class="btn-text">Login</span>
+            <span class="btn-loader" style="display: none;">Loading...</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Page -->
+  <div id="dashboardPage" class="page hidden">
+    <div class="dashboard-container">
+      <header class="dashboard-header">
+        <div>
+          <h1>Attendance Dashboard</h1>
+          <p class="welcome-text">Welcome, <span id="teacherName"></span></p>
+        </div>
+        <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+      </header>
+
+      <div class="dashboard-content">
+        <!-- Day Tabs -->
+        <div class="tabs-container">
+          <div id="dayTabs" class="tabs"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-bar">
+          <button id="resetDayBtn" class="btn btn-outline" disabled>Reset List</button>
+          <button id="deleteDayBtn" class="btn btn-outline btn-danger" disabled>Delete Day</button>
+          <button id="exportCsvBtn" class="btn btn-primary" disabled>Export CSV</button>
+        </div>
+
+        <!-- Attendance Table -->
+        <div class="table-container">
+          <div id="loadingIndicator" class="loading">Loading attendance data...</div>
+          <div id="errorMessage" class="error-message" style="display: none;"></div>
+          <table id="attendanceTable" class="attendance-table" style="display: none;">
+            <thead>
+              <tr>
+                <th>Last Name</th>
+                <th>First Name</th>
+                <th>Username</th>
+                <th>Status</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceTableBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
